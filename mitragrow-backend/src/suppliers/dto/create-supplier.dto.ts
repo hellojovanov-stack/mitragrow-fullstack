@@ -1,7 +1,7 @@
 import {
   IsString,
+  IsNotEmpty,
   MinLength,
-  IsIn,
   IsNumber,
   Min,
   IsBoolean,
@@ -9,30 +9,28 @@ import {
 } from 'class-validator';
 
 export class CreateSupplierDto {
-  @IsString({ message: 'Nama supplier harus berupa teks' })
-  @MinLength(3, { message: 'Nama supplier minimal 3 karakter' })
-  name: string;
+  @IsString()
+  @IsNotEmpty()
+  @MinLength(3)
+  nama: string;
 
   @IsString()
-  @IsIn(['Ayam Fillet', 'Minyak Goreng', 'Beras', 'Tepung', 'Bumbu Dapur'], {
-    message:
-      'Kategori harus salah satu dari: Ayam Fillet, Minyak Goreng, Beras, Tepung, atau Bumbu Dapur',
-  })
-  category: string;
+  @IsNotEmpty()
+  kategori: string;
 
-  @IsNumber({}, { message: 'Harga barang harus berupa angka' })
-  @Min(1000, { message: 'Harga barang minimal Rp1.000' })
-  price: number;
+  @IsNumber()
+  @Min(1000)
+  harga: number;
 
-  @IsNumber({}, { message: 'Jarak lokasi harus berupa angka (km)' })
-  @Min(0, { message: 'Jarak lokasi tidak boleh negatif' })
-  distance: number;
+  @IsNumber()
+  @Min(0)
+  jarak: number;
 
-  @IsNumber({}, { message: 'Ongkos kirim harus berupa angka' })
-  @Min(0, { message: 'Ongkos kirim tidak boleh negatif' })
-  deliveryFee: number;
+  @IsNumber()
+  @Min(0)
+  ongkir: number;
 
+  @IsBoolean()
   @IsOptional()
-  @IsBoolean({ message: 'Status rekomendasi harus true atau false' })
   isRecommended?: boolean;
 }
